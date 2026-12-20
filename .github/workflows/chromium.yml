@@ -1,0 +1,29 @@
+name: Attach Chromium package
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+      - run: ./package
+      - run: gh release upload "$TAG" dist/hn-stack-chromium.zip
+        env:
+          GH_TOKEN: ${{ github.token }}
