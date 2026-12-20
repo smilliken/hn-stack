@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+
+mkdir -p dist/chromium
+cp extension/stack.js extension/stack.css dist/chromium/
+node <<'JS'
+const fs = require('node:fs')
+const manifest = require('./extension/manifest.json')
+delete manifest.browser_specific_settings
+fs.writeFileSync('dist/chromium/manifest.json', JSON.stringify(manifest, null, 2) + '\n')
+JS
+
+archive() {
+  (cd "$1" && zip -q - manifest.json stack.css stack.js) > "dist/$2"
+}
+
+archive dist/chromium hn-stack-chromium.zip
+archive extension hn-stack-firefox-unsigned.xpi

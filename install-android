@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+
+if [[ ${1:-} != --nix ]]; then
+  exec nix-shell -p android-tools web-ext nodejs zip --run 'bash ./install-android --nix'
+fi
+
+zip -qj hn-stack.xpi extension/manifest.json extension/stack.css extension/stack.js
+port=$(adb forward tcp:0 localabstract:org.mozilla.firefox/firefox-debugger-socket)
+trap 'adb forward --remove "tcp:$port"' EXIT
+xpi_path=/data/local/tmp/hn-stack-dev.xpi
+adb push hn-stack.xpi "$xpi_path"
+
+# Use the Nix web-ext package's Firefox client, with forwarding handled by adb itself.
+client=$(dirname "$(command -v web-ext)")/../lib/node_modules/web-ext/lib/firefox/remote.js
+timeout 45 node --input-type=module - "$client" "$port" "$xpi_path" <<'JS'
+const [, , client, port, path] = process.argv
+const { connect } = await import(client)
+const firefox = await connect(Number(port))
+try {
+  const { addon } = await firefox.installTemporaryAddon(path)
+  if (addon.id !== 'hn-stack@extensions.local') throw Error('Unexpected extension ID')
+  console.log('HN Stack installed until Firefox restarts.')
+} finally {
+  firefox.client.disconnect()
+}
+JS
