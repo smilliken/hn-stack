@@ -26,6 +26,8 @@ Use the Mozilla-signed `hn-stack.xpi` from Releases when available. The unsigned
 
 Download the Mozilla-signed `hn-stack.xpi` from Releases when available. If Firefox prompts you to install it, confirm. Otherwise open `about:addons`, click the gear, choose **Install Add-on From File** and select the XPI.
 
+For a temporary install without signing, [download the source ZIP](https://github.com/smilliken/hn-stack/archive/refs/heads/main.zip), extract it, open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on** and choose `extension/manifest.json`. This lasts until Firefox restarts.
+
 For either Firefox version, install a newer signed XPI the same way to update. No Mozilla account is needed to install it.
 
 ## Reading a thread
@@ -42,7 +44,7 @@ HN Stack runs on Hacker News item pages. It stores IDs and timestamps locally fo
 
 ## Development
 
-The extension uses plain JavaScript and CSS. In Firefox desktop, open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on** and pick `extension/manifest.json`.
+The extension uses plain JavaScript and CSS.
 
 Run `./package` with Bash, Node.js and zip to generate `dist/chromium/`, the Chromium ZIP and an unsigned Firefox XPI. Both browsers use the same source. The Chromium package omits Firefox-specific manifest settings.
 
