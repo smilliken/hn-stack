@@ -2,6 +2,10 @@
 
 Read a Hacker News discussion one conversation at a time. Each comment gets the full width of the thread, with a peek at the next sibling on the right. Swipe sideways to change replies and the conversation below follows along.
 
+<p align="center">
+  <img src="docs/hn-stack-android.png" width="540" alt="Three stacked Hacker News comments in Firefox on Android, with orange dots marking the selected replies and faded previews on the right.">
+</p>
+
 ## Install
 
 **Firefox signing is pending.** You can install Chromium now or try Firefox temporarily on [desktop](#firefox-on-desktop) or [Android via USB](#development). Both Firefox file-install options require the signed XPI.
