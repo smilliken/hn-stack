@@ -4,7 +4,9 @@ Read a Hacker News discussion one conversation at a time. Each comment gets the 
 
 ## Install
 
-Get the package for your browser from [the latest release](https://github.com/smilliken/hn-stack/releases/latest). After installing, reload an open discussion or [try the Dropbox launch thread](https://news.ycombinator.com/item?id=8863).
+**Firefox signing is pending.** You can install Chromium now or try Firefox temporarily on [desktop](#firefox-on-desktop) or [Android via USB](#development). Both Firefox file-install options require the signed XPI.
+
+After installing, reload an open discussion or [try the Dropbox launch thread](https://news.ycombinator.com/item?id=8863).
 
 ### Chrome, Chromium, Brave and Edge on desktop
 
@@ -16,7 +18,7 @@ To update, replace the files in that folder and click the reload button on the e
 
 ### Firefox on Android
 
-Use the Mozilla-signed `hn-stack.xpi` from Releases when available. The unsigned development build is for temporary testing.
+For a persistent install, wait for the signed `hn-stack.xpi` to appear in [Releases](https://github.com/smilliken/hn-stack/releases/latest).
 
 1. Download the XPI to your phone.
 2. In Firefox, open **Settings → About Firefox**. Tap the Firefox logo five times quickly.
@@ -24,7 +26,7 @@ Use the Mozilla-signed `hn-stack.xpi` from Releases when available. The unsigned
 
 ### Firefox on desktop
 
-Download the Mozilla-signed `hn-stack.xpi` from Releases when available. If Firefox prompts you to install it, confirm. Otherwise open `about:addons`, click the gear, choose **Install Add-on From File** and select the XPI.
+For a persistent install, download the signed `hn-stack.xpi` from [Releases](https://github.com/smilliken/hn-stack/releases/latest) when available. If Firefox prompts you to install it, confirm. Otherwise open `about:addons`, click the gear, choose **Install Add-on From File** and select the XPI.
 
 For a temporary install without signing, [download the source ZIP](https://github.com/smilliken/hn-stack/archive/refs/heads/main.zip), extract it, open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on** and choose `extension/manifest.json`. This lasts until Firefox restarts.
 
