@@ -205,19 +205,27 @@
 
   let start
   tree.addEventListener('touchstart', event => {
+    start = null
+    if (!stacked || event.touches.length !== 1 || event.target.closest('input, textarea')) return
     const node = comments.get(event.target.closest('.comtr')?.id)
-    start = stacked && node && event.touches.length === 1 &&
-      !event.target.closest('pre, input, textarea') ? { node, touch: event.touches[0] } : null
+    if (!node) return
+    const pre = event.target.closest('pre')
+    if (pre && pre.scrollWidth > pre.clientWidth) return
+    const { anchorNode, anchorOffset, focusNode, focusOffset } = getSelection()
+    start = { node, touch: event.touches[0], anchorNode, anchorOffset, focusNode, focusOffset }
   }, { passive: true })
   tree.addEventListener('touchcancel', () => { start = null })
   tree.addEventListener('touchend', event => {
     if (!start) return
-    const { node, touch } = start
+    const { node, touch, anchorNode, anchorOffset, focusNode, focusOffset } = start
     start = null
     const end = event.changedTouches[0]
     const dx = end.clientX - touch.clientX
     const dy = end.clientY - touch.clientY
-    if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.5 || !getSelection().isCollapsed) return
+    if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.5) return
+    const selection = getSelection()
+    if (!selection.isCollapsed && (selection.anchorNode !== anchorNode || selection.anchorOffset !== anchorOffset ||
+        selection.focusNode !== focusNode || selection.focusOffset !== focusOffset)) return
     event.preventDefault()
     switchTo(node, dx < 0 ? 1 : -1)
   }, { passive: false })
