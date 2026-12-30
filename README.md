@@ -1,6 +1,6 @@
 # HN Stack
 
-Read a Hacker News discussion one conversation at a time. Each comment gets the full width of the thread, with a peek at the next sibling on the right. Swipe sideways to change replies and the conversation below follows along.
+Read a Hacker News discussion one conversation at a time. Each comment gets the full width of the thread. Swipe sideways to change replies and the conversation below follows along.
 
 <p align="center">
   <img src="docs/hn-stack-android.png" width="540" alt="Three stacked Hacker News comments in Firefox on Android, with orange dots marking the selected replies and faded previews on the right.">
@@ -26,6 +26,10 @@ To update, replace the files in that folder and click the reload button on the e
 2. In Firefox, open **Settings → About Firefox**. Tap the Firefox logo five times quickly.
 3. Return to **Settings → Install Extension from File**, pick the XPI and confirm.
 
+### Orion on iPhone and iPad (experimental)
+
+Download [hn-stack.xpi](https://github.com/smilliken/hn-stack/releases/latest/download/hn-stack.xpi) to Files. In Orion, enable Firefox extensions under **Settings → Extensions**, then open **••• → Extensions → +** and choose the file. [Orion’s extension support](https://help.kagi.com/orion/browser-extensions/ios-ipados-extensions.html) is in beta. HN Stack hasn’t been tested on iOS yet.
+
 ### Firefox on desktop
 
 Download the signed `hn-stack.xpi` from [Releases](https://github.com/smilliken/hn-stack/releases). If Firefox prompts you to install it, confirm. Otherwise open `about:addons`, click the gear, choose **Install Add-on From File** and select the XPI.
@@ -37,14 +41,19 @@ For either Firefox version, install a newer signed XPI the same way to update. N
 ## Reading a thread
 
 - The stack starts with the first comment in HN’s order and follows the first reply at each level. It remembers your choices until reload.
-- Swipe left or tap the faded preview to see the next sibling. Swipe right to go back. Tap a dot to jump directly to that sibling. The counter shows your position.
-- On a keyboard, use ↑ and ↓ to focus a comment and ← and → to change siblings.
+- Drag left to preview the next sibling or right to preview the previous one. Release to switch, or drag back to where you started to stay on the current comment.
+- Tap another dot to jump directly to that sibling. When the dots don’t all fit, a counter shows your position and the total number of siblings.
+- Tap **☰** at the right of a stacked comment’s header, or select text within a comment and tap the floating **☰**. The menu shows the actions HN offers, including **undo** for votes you can still change.
+- Use **j** (↓) and **k** (↑) to move down and up the stack. Use **h** (←) and **l** (→) to switch to the previous and next sibling.
 - A solid orange dot marks the current comment. Other dots are empty for unseen branches, half-filled for partially read branches and filled when you’ve read the entire branch on this page.
-- On a return visit, the preview shows ● for a new comment or ↳ for new descendants. The **[classic]** control beside **favorite** restores HN’s tree.
+- On a return visit, the preview shows ● for a new comment or ↳ for new descendants.
+- Choose **tree** beside the comment count to restore HN’s layout or **stack** to switch back. Brackets mark the current view. Your choice applies to other threads and survives reloads.
+- Tap **☰** beside the story title for voting, favorites and other story actions. Choose **reply** to open the story’s editor on a separate page. To respond to a stacked comment, choose **reply** in that comment’s **☰** menu.
+- While zoomed in, drag sideways to pan. Zoom back out to swipe between replies.
 
 ## Privacy
 
-HN Stack runs on Hacker News item pages. It stores IDs and timestamps locally for 30 days. A comment counts as read when all of its text has been visible, including across multiple scrolls for a long comment. Previews and background tabs don’t count. The extension sends no reading history off your device.
+HN Stack runs on Hacker News item pages. It saves your view preference locally and keeps IDs and timestamps for 30 days. A comment counts as read when all of its text has been visible, including across multiple scrolls for a long comment. Previews and background tabs don’t count. The extension sends no reading history off your device.
 
 ## Development
 
